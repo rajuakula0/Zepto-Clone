@@ -8,6 +8,10 @@
 
 /* NAVBAR */
 
+/* nav,#display,#category,footer{
+    border: 2px solid red;
+} */
+
 nav{
     
     height:100px;
@@ -18,6 +22,9 @@ nav{
     
     align-items: center;
     background-color: rgb(96,8,198);
+    position:sticky;
+    top: 0;
+    z-index: 1000;
     
 }
 #logo-address{
@@ -193,15 +200,42 @@ nav{
 .category-img {
   height: 3.5rem;
   width: 3.5rem;
+  /* border: 2px solid blue; */
   display: flex;
   justify-content: center;
   align-items: center;
   border-radius:10px;
-  background-color: #ff0000;
+  /* background-color: #ff0000; */
 }
 .category-name {
+    /* border: 2px solid yellow; */
   font-size: 0.56rem;
   font-weight: 600;
   text-align: center;
   word-break: break-all;
 }
+
+footer{
+    border-top: 2px solid black;
+    height: 2rem;
+    display: flex;
+    flex-direction: column;
+    background-color: rgb(253, 253, 253);
+    align-items: center; 
+     
+    
+}
+footer>h2{
+     margin-top: 1rem;
+    color: rgb(96, 8, 198);
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    font-weight: 650;
+}
+
+footer>p{
+    margin:0rem;
+    font-size: 1rem;
+}
+
+
