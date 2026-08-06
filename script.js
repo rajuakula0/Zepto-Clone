@@ -1,6 +1,3 @@
-
-
-
 //!Fetch Address Functionality
 let userLocation = document.getElementById("location")
 userLocation.addEventListener("click", () => {
@@ -18,12 +15,12 @@ userLocation.addEventListener("click", () => {
   })
 })
 
-//! Fetching Categories
+//!Category Thumbnails
 let thumbnails = [
   {
     slug: "beauty",
     name: "Beauty",
-    url: "https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp", 
+    url: "https://cdn.dummyjson.com/product-images/beauty/essence-mascara-lash-princess/1.webp",
   },
   {
     slug: "fragrances",
@@ -142,20 +139,38 @@ let thumbnails = [
   }
 ]
 
-
-let fetchCategories = () =>{
-  let items=document.getElementById("items");
-  
-  thumbnails.forEach((ele) =>
-  {
-    items.innerHTML += 
-    `<div class="category-card">
-    <div class="category-img">
-    <img src=${ele.url} height=50rem></div>
-    
-    <p class="category-name">${ele.name}</p></div>
-    `
+//! Fetching Categories
+let fetchCategories = () => {
+  let categoryItems = document.getElementById("category-items")
+  thumbnails.forEach((category) => {
+    categoryItems.innerHTML += `
+      <div class="category-card">
+         <div class="category-img">
+           <img src=${category.url} alt=${category.slug} >
+         </div>
+         <p class="category-name">${category.name}</p>
+       </div> 
+     `
   })
 }
-
 fetchCategories()
+
+//!Individual Category
+let categoryCards = document.querySelectorAll(".category-card")
+categoryCards.forEach((card) => {
+  card.addEventListener("click", () => {
+    let categoryName = card.querySelector("img").alt
+    sessionStorage.setItem("clickedCategory", categoryName)
+    fetchingIndividualCategoryData()
+    setTimeout(() => {
+      location.assign("./Category.html")
+    },2000)
+  })
+})
+
+async function fetchingIndividualCategoryData() {
+  let categoryName = sessionStorage.getItem("clickedCategory")
+  let response = await fetch(`https://dummyjson.com/products/category/${categoryName}`)
+  let { products } = await response.json()
+  localStorage.setItem("clickedCategoryData", JSON.stringify(products))
+}
